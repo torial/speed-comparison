@@ -75,6 +75,8 @@ def main() -> int:
     command = [
         "docker", "run", "--rm",
         "-e", f"TARGET={args.target}", "-e", "ROUNDS=" + " ".join(rounds),
+        # Fork-only: authenticate nix's GitHub fetches when the workflow provides a token.
+        *(["-e", "NIX_CONFIG"] if os.environ.get("NIX_CONFIG") else []),
         "-v", f"{ROOT}:/workspace/repo:ro", "-v", f"{output}:/workspace/results",
         os.environ.get("DEVBOX_IMAGE", DEFAULT_DEVBOX_IMAGE), "sh", "-ec", CONTAINER_SCRIPT,
     ]

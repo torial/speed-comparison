@@ -28,6 +28,8 @@ jobs:
         env:
           TARGETS: ${{ inputs.targets }}
           ROUNDS: ${{ inputs.rounds }}
+          # Nix fetches nixpkgs through the GitHub API; anonymous calls run out after a few targets.
+          NIX_CONFIG: "access-tokens = github.com=${{ github.token }}"
         run: |
           for t in $TARGETS; do
             python3 scripts/smoke_target.py "$t" --rounds "$ROUNDS" --output "results/$t" || echo "::warning::$t failed"
