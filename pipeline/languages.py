@@ -411,27 +411,6 @@ LANGUAGES: dict[str, Language] = {
         base="zebra",
         category="systems",
     ),
-    "zebra-v": Language(
-        name="Zebra (V backend)",
-        nixpkgs=("curl@8.11.1", "vlang@0.5.2"),
-        file="leibniz.zbr",
-        nix_setup=(
-            "curl --fail --location --retry 3 -o zebra.tar.gz "
-            f"https://github.com/torial/zebra-language/releases/download/{ZEBRA_RELEASE}/{ZEBRA_DIST}.tar.gz\n"
-            "printf '%s  %s\\n' 221de2f20470ca451d6765c33f6ce211c0d1ad201ec926a4c50fddd4a6a231af zebra.tar.gz "
-            "| sha256sum -c -\n"
-            "tar -xzf zebra.tar.gz"
-        ),
-        # The same source, emitted as V instead of Zig, then built by V.
-        compile=(
-            f"./{ZEBRA_DIST}/zebra --target v leibniz.zbr && "
-            "v -prod -gc boehm -enable-globals -o leibniz leibniz.v"
-        ),
-        run="./leibniz",
-        version_cmd=f"./{ZEBRA_DIST}/zebra --version",
-        base="zebra",
-        category="systems",
-    ),
     "nim": Language(
         name="Nim",
         nixpkgs=("nim@2.2.12",),
