@@ -411,6 +411,50 @@ LANGUAGES: dict[str, Language] = {
         base="zebra",
         category="systems",
     ),
+    # Fork-only measurement variants (not for upstream).
+    "zebra-wrap": Language(
+        name="Zebra (wrapping ops)",
+        nixpkgs=("curl@8.11.1",),
+        file="leibniz-wrap.zbr",
+        nix_setup=(
+            "curl --fail --location --retry 3 -o zebra.tar.gz "
+            f"https://github.com/torial/zebra-language/releases/download/{ZEBRA_RELEASE}/{ZEBRA_DIST}.tar.gz\n"
+            "printf '%s  %s\\n' 221de2f20470ca451d6765c33f6ce211c0d1ad201ec926a4c50fddd4a6a231af zebra.tar.gz "
+            "| sha256sum -c -\n"
+            "tar -xzf zebra.tar.gz"
+        ),
+        compile=(
+            f"./{ZEBRA_DIST}/zebra --release --emit-zig --output-dir zbr-out leibniz-wrap.zbr > /dev/null && "
+            f"./{ZEBRA_DIST}/zig/zig build-exe zbr-out/leibniz-wrap.zig -OReleaseFast -fsingle-threaded -lc "
+            "-femit-bin=leibniz"
+        ),
+        run="./leibniz",
+        version_cmd=f"./{ZEBRA_DIST}/zebra --version",
+        base="zebra",
+        category="systems",
+    ),
+    "zebra-nosafety": Language(
+        name="Zebra (runtime safety off)",
+        nixpkgs=("curl@8.11.1",),
+        file="leibniz.zbr",
+        nix_setup=(
+            "curl --fail --location --retry 3 -o zebra.tar.gz "
+            f"https://github.com/torial/zebra-language/releases/download/{ZEBRA_RELEASE}/{ZEBRA_DIST}.tar.gz\n"
+            "printf '%s  %s\\n' 221de2f20470ca451d6765c33f6ce211c0d1ad201ec926a4c50fddd4a6a231af zebra.tar.gz "
+            "| sha256sum -c -\n"
+            "tar -xzf zebra.tar.gz"
+        ),
+        compile=(
+            f"./{ZEBRA_DIST}/zebra --release --emit-zig --output-dir zbr-out leibniz.zbr > /dev/null && "
+            "sed -i 's/@setRuntimeSafety(true)/@setRuntimeSafety(false)/' zbr-out/leibniz.zig && "
+            f"./{ZEBRA_DIST}/zig/zig build-exe zbr-out/leibniz.zig -OReleaseFast -fsingle-threaded -lc "
+            "-femit-bin=leibniz"
+        ),
+        run="./leibniz",
+        version_cmd=f"./{ZEBRA_DIST}/zebra --version",
+        base="zebra",
+        category="systems",
+    ),
     "nim": Language(
         name="Nim",
         nixpkgs=("nim@2.2.12",),

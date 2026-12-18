@@ -1,0 +1,12 @@
+# Leibniz series for pi in Zebra, with the integer arithmetic spelled with
+# Zebra's wrapping operators (+% -% *%), which carry no overflow check.
+def main()
+    var rounds = File.read("rounds.txt").trim().toInt() + 2
+    var pi = 1.0
+    var i = 2
+    while i < rounds
+        var x = -1.0 + 2.0 * (i & 1).toFloat()
+        pi += x / (2 *% i -% 1).toFloat()
+        i = i +% 1
+    pi *= 4.0
+    print("${pi:.16f}")
