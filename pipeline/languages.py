@@ -403,7 +403,7 @@ LANGUAGES: dict[str, Language] = {
         # These two steps are what `zebra --release` runs.
         compile=(
             f"./{ZEBRA_DIST}/zebra --release --emit-zig --output-dir zbr-out leibniz.zbr > /dev/null && "
-            f"./{ZEBRA_DIST}/zig/zig build-exe zbr-out/leibniz.zig -OReleaseFast -fsingle-threaded -lc "
+            f"./{ZEBRA_DIST}/zig/zig build-exe zbr-out/leibniz.zig -OReleaseFast -lc "
             "-femit-bin=leibniz"
         ),
         run="./leibniz",
@@ -425,7 +425,7 @@ LANGUAGES: dict[str, Language] = {
         ),
         compile=(
             f"./{ZEBRA_DIST}/zebra --release --emit-zig --output-dir zbr-out leibniz-wrap.zbr > /dev/null && "
-            f"./{ZEBRA_DIST}/zig/zig build-exe zbr-out/leibniz-wrap.zig -OReleaseFast -fsingle-threaded -lc "
+            f"./{ZEBRA_DIST}/zig/zig build-exe zbr-out/leibniz-wrap.zig -OReleaseFast -lc "
             "-femit-bin=leibniz"
         ),
         run="./leibniz",
@@ -447,7 +447,7 @@ LANGUAGES: dict[str, Language] = {
         compile=(
             f"./{ZEBRA_DIST}/zebra --release --emit-zig --output-dir zbr-out leibniz.zbr > /dev/null && "
             "sed -i 's/@setRuntimeSafety(true)/@setRuntimeSafety(false)/' zbr-out/leibniz.zig && "
-            f"./{ZEBRA_DIST}/zig/zig build-exe zbr-out/leibniz.zig -OReleaseFast -fsingle-threaded -lc "
+            f"./{ZEBRA_DIST}/zig/zig build-exe zbr-out/leibniz.zig -OReleaseFast -lc "
             "-femit-bin=leibniz"
         ),
         run="./leibniz",
