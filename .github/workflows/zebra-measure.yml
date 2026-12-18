@@ -1,0 +1,40 @@
+# Fork-only: every target on ONE runner, back to back, so their times compare.
+# (The upstream CI smoke-checks each target in its own job, on whatever machine
+# that job lands on.)
+name: Zebra same-runner measurement
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: 'Targets, separated by spaces'
+        type: string
+        default: 'zebra zig c rust go'
+      rounds:
+        description: 'Workloads, separated by spaces'
+        type: string
+        default: '1000000000'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: lscpu | head -20
+      - name: Build and run each target in the pinned Devbox image
+        env:
+          TARGETS: ${{ inputs.targets }}
+          ROUNDS: ${{ inputs.rounds }}
+        run: |
+          for t in $TARGETS; do
+            python3 scripts/smoke_target.py "$t" --rounds "$ROUNDS" --output "results/$t" || echo "::warning::$t failed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: same-runner-results
+          path: results/**/*.json
+          if-no-files-found: error
